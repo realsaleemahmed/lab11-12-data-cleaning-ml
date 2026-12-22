@@ -19,7 +19,7 @@ h1,h2,p{margin:0}
 .links{display:flex;gap:4px;flex:1}
 .links a{color:var(--text-2);text-decoration:none;font-weight:500;padding:6px 10px;border-radius:7px}
 .links a:hover,.links a:focus-visible{background:var(--line-2);color:var(--text);outline:none}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--text);color:#fff;text-decoration:none;font-weight:500;padding:8px 14px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;gap:0;white-space:pre;background:var(--text);color:#fff;text-decoration:none;font-weight:500;padding:8px 14px;border-radius:8px}
 
 .btn:hover,.btn:focus-visible{background:#374151}
 /* layout */
@@ -112,3 +112,10 @@ tbody tr:hover td{background:#fafafa}
   .bar{grid-template-columns:92px 1fr 48px;gap:8px}
   .f1bar{display:none}
 }
+.author{display:flex;align-items:center;gap:10px}
+.author img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.author p{margin:0}
+.author-n{color:var(--text);font-weight:600;font-size:13.5px}
+.author-n a{color:inherit;text-decoration:none}
+.author-n a:hover{color:var(--accent)}
+.author-r{font-size:12.5px}

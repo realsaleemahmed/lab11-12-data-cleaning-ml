@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://churn-analytics-one.vercel.app/sitemap.xml
