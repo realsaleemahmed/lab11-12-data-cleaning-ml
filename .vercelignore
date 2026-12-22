@@ -1,0 +1,5 @@
+notebooks/
+models/
+data/
+requirements.txt
+.ipynb_checkpoints/

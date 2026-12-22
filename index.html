@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Churn Analytics: cleaning, insights and model results</title>
+  <meta name="description" content="A telecom churn dataset taken from messy raw data to a trained model: what was cleaned, what drives churn, and how four classifiers compare.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/style.css?v=4">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17 L9 11 L13 14 L20 6"/><path d="M15 6 H20 V11"/></svg></span>Churn Analytics</div>
+    <nav class="links" aria-label="Sections"><a href="#overview">Overview</a><a href="#drivers">Drivers</a><a href="#models">Models</a><a href="#cleaning">Data quality</a></nav>
+    <a class="btn" href="https://github.com/realsaleemahmed/lab11-12-data-cleaning-ml" target="_blank" rel="noopener">View code<span class="hide-sm"> on GitHub</span> <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main class="wrap" id="overview">
+  <section class="head">
+    <div>
+      <p class="crumb">Projects / Machine learning</p>
+      <h1>Customer churn: who is about to leave?</h1>
+      <p class="lead">A telecom dataset taken from 1,030 messy rows to a trained model that flags customers likely to cancel. Four classifiers were compared on 200 customers they had never seen.</p>
+    </div>
+    <ul class="tags" aria-label="Tools used"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Jupyter</li></ul>
+  </section>
+
+  <section class="kpis" aria-label="Key results">
+    <div class="kpi">
+      <p class="k-l">Best model accuracy</p>
+      <p class="k-v">76.5%</p>
+      <p class="k-s"><span class="pill pill-good">KNN</span> on 200 unseen customers</p>
+    </div>
+    <div class="kpi">
+      <p class="k-l">F1-score</p>
+      <p class="k-v">0.715</p>
+      <p class="k-s">balances catching churners and false alarms</p>
+    </div>
+    <div class="kpi">
+      <p class="k-l">Churners caught</p>
+      <p class="k-v">59 <span>/ 83</span></p>
+      <div class="meter" role="img" aria-label="71% of churners caught"><i style="width:71.1%"></i></div>
+    </div>
+    <div class="kpi">
+      <p class="k-l">Clean records</p>
+      <p class="k-v">1,000</p>
+      <p class="k-s">30 duplicates removed · 0 missing values</p>
+    </div>
+  </section>
+
+  <section class="grid main-grid" id="drivers">
+    <div class="card span2">
+      <div class="card-h">
+        <div><h2>Churn rate by contract type</h2><p>Share of customers who left, out of 1,000</p></div>
+        <span class="pill">41.7% overall</span>
+      </div>
+      <div class="bars bars-lg" id="byContract"></div>
+      <p class="insight"><b>Month-to-month customers churn 4.5× more</b> than two-year customers (62.7% vs 13.8%).</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><div><h2>Confusion matrix</h2><p>Best model · 200 test customers</p></div></div>
+      <div class="cm" role="table" aria-label="Confusion matrix on 200 test customers">
+        <div role="row" class="cm-row"><span role="columnheader"></span><span role="columnheader" class="cm-h">Predicted stay</span><span role="columnheader" class="cm-h">Predicted churn</span></div>
+        <div role="row" class="cm-row"><span role="rowheader" class="cm-h cm-r">Stayed</span><span role="cell" class="cm-c cm-good"><b>94</b>correct</span><span role="cell" class="cm-c cm-bad"><b>23</b>false alarm</span></div>
+        <div role="row" class="cm-row"><span role="rowheader" class="cm-h cm-r">Churned</span><span role="cell" class="cm-c cm-bad"><b>24</b>missed</span><span role="cell" class="cm-c cm-good"><b>59</b>caught</span></div>
+      </div>
+      <p class="muted">When it flags someone, it is right 72% of the time.</p>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <div class="card-h"><div><h2>Churn by tenure</h2><p>Months as a customer</p></div></div>
+      <div class="bars" id="byTenure"></div>
+      <p class="insight">The <b>first year is the riskiest</b>: 62.4% leave, versus 8.2% after four years.</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><div><h2>Churn by support calls</h2><p>Calls capped at 4 (outliers)</p></div></div>
+      <div class="bars" id="byCalls"></div>
+      <p class="insight">Churn <b>roughly doubles</b> from 0 calls (28%) to 4 calls (57%).</p>
+    </div>
+  </section>
+
+  <section class="card" id="models">
+    <div class="card-h">
+      <div><h2>Model comparison</h2><p>Same 80/20 stratified split, ranked by F1-score</p></div>
+      <span class="pill pill-good">Saved: churn_model.pkl</span>
+    </div>
+    <div class="table-wrap">
+      <table class="mt" id="modelTable">
+        <thead><tr><th>Model</th><th>Train acc.</th><th>Test acc.</th><th>Precision</th><th>Recall</th><th>F1-score</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted"><b>Why not Random Forest?</b> It scored 91.4% on training data but 74.5% on test data: it memorised the training set instead of learning patterns (overfitting).</p>
+  </section>
+
+  <section class="grid two" id="cleaning">
+    <div class="card">
+      <div class="card-h"><div><h2>Data quality fixes</h2><p>Problems found in the raw CSV</p></div></div>
+      <div class="table-wrap">
+        <table class="fix">
+          <thead><tr><th>Issue</th><th>Before</th><th>After</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>Duplicate rows</td><td>30</td><td>0</td><td><code>drop_duplicates()</code></td></tr>
+            <tr><td>Gender label variants</td><td>7</td><td>2</td><td>mapping dict</td></tr>
+            <tr><td>Contract label variants</td><td>7</td><td>3</td><td>mapping dict</td></tr>
+            <tr><td>Impossible ages (150, -1…)</td><td>6</td><td>0</td><td>→ missing → median</td></tr>
+            <tr><td>Charges stored as “$” text</td><td>text</td><td>float</td><td>strip + convert</td></tr>
+            <tr><td>Extreme support calls</td><td>outliers</td><td>≤ 3.5</td><td>IQR cap</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div><h2>Missing values filled</h2><p>194 blanks across 4 columns → 0</p></div></div>
+      <div class="bars" id="missing"></div>
+      <p class="muted">Median for numbers, monthly × tenure for total charges, most common value for payment method. Then one-hot encoding and <code>StandardScaler</code>.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Synthetic dataset made for the lab, no real customer data. Notebooks: <a href="https://github.com/realsaleemahmed/lab11-12-data-cleaning-ml/blob/main/notebooks/Lab11_Data_Cleaning_Preprocessing.ipynb" target="_blank" rel="noopener">cleaning</a> · <a href="https://github.com/realsaleemahmed/lab11-12-data-cleaning-ml/blob/main/notebooks/Lab12_Model_Building_Training.ipynb" target="_blank" rel="noopener">model training</a></p>
+    <p>Built by <a href="https://saleemahmed.vercel.app" target="_blank" rel="noopener">Saleem Ahmed</a></p>
+  </footer>
+</main>
+<script src="web/app.js?v=4" defer></script>
+</body>
+</html>
